@@ -1,0 +1,181 @@
+{
+  "jobs": [
+    {
+      "id": "16ca20fa556940276eb1",
+      "source": "PhotoJob",
+      "url": "https://photojob.jp/jobs/RZD3ECTX/",
+      "title": "和装婚礼写真のフォトグラファー(業務委託)|下北沢・大人世代のフォトウエディング",
+      "kind": "freelance",
+      "minimum": 25000,
+      "maximum": 40000,
+      "evidence": "1件 25,000〜40,000 円",
+      "region": "東京",
+      "seen": "2026-12-07T18:57:44+09:00",
+      "first_seen": "2026-12-07T18:57:44+09:00"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Cameraman NET",
+      "url": "https://camera.web-channel.net/job/job.html",
+      "mode": "camera",
+      "checked": "2026-12-07T18:57:35+09:00",
+      "status": "ok",
+      "hash": "f18031ef449a7f1fa015b20c6d46963edb88746098baf8044d7cfb351eabf578",
+      "changed": false,
+      "count": 9,
+      "matches": 0
+    },
+    {
+      "name": "FiNDER",
+      "url": "https://cameraman-recruit.com/offer/search.html",
+      "mode": "finder",
+      "checked": "2026-12-07T18:57:38+09:00",
+      "status": "ok",
+      "hash": "45237887a402b8b689802c903c67538c824a76ab955cb47408f2397f69c72ae1",
+      "changed": false,
+      "count": 7,
+      "matches": 0
+    },
+    {
+      "name": "PhotoJob",
+      "url": "https://photojob.jp/shutoken/",
+      "mode": "photojob",
+      "checked": "2026-12-07T18:57:39+09:00",
+      "status": "ok",
+      "hash": "d99d44c183a8a04539706858c6eb9ba413ec93519a3a69c744aad9e050a2f3f2",
+      "changed": false,
+      "count": 5,
+      "matches": 1
+    },
+    {
+      "name": "Harowaka",
+      "url": "https://www.harowaka.com/photograph/shashin/",
+      "mode": "directory",
+      "checked": "2026-12-07T18:57:44+09:00",
+      "status": "ok",
+      "hash": "f9d69036dc1da584e9c794cfe61f33ba5508844180e5234b0cc3d4df31293766",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "TOTTA",
+      "url": "https://www.totta.in/service/wanted",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:45+09:00",
+      "status": "ok",
+      "hash": "9f8bc76527227d18ee0f5434e6b16e06d41b73afd0bab35abd4e0658def7279e",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "PIXTA On Demand",
+      "url": "https://od.pixta.jp/photographers/entry/",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:47+09:00",
+      "status": "ok",
+      "hash": "aa454872c927c0b10af29c168f164cf10508ff745c4ed9720179dce6942ab7b4",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "pro.foto",
+      "url": "https://pro.foto.ne.jp/entry.html",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:48+09:00",
+      "status": "ok",
+      "hash": "79130f420da4f76d97150e63d7fa31bac0ef3f3f34c37621b91a0e45f8b43cf2",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "PhotoReco JOB",
+      "url": "https://job.photoreco.com/",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:49+09:00",
+      "status": "ok",
+      "hash": "7f8f54602d663054c0456294d58d0094ad4d8b57e25a07e0229e8845d832800c",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "Shootmatch",
+      "url": "https://shootmatch.jp/",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:51+09:00",
+      "status": "ok",
+      "hash": "46d098d78a468e7fe44fd513aba961909ff45e40c47ef564f89dc29fa1b7af68",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "AMI",
+      "url": "https://ami.works/",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:52+09:00",
+      "status": "ok",
+      "hash": "e69a6e03ac58b87057ac77db24777e7eb8c09802e115c44b54a96cf1e99561d1",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "DeltaPhoto",
+      "url": "https://www.delta.photo/creator/wanted",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:53+09:00",
+      "status": "ok",
+      "hash": "be12951f8bb303fbc6aa9b2a04f5ad0e2bd5cf94346baefe810bfe906d02c79d",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "OurPhoto",
+      "url": "https://our-photo.co/photographer-entry",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:55+09:00",
+      "status": "ok",
+      "hash": "beb08fa0dfc8123a6432f2d99f0ab2e640e82768c7cb9082a93046c64c14055c",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    },
+    {
+      "name": "Seeray Photo",
+      "url": "https://seerayphoto.com/Recruit-photographer",
+      "mode": "registration",
+      "checked": "2026-12-07T18:57:56+09:00",
+      "status": "ok",
+      "hash": "e54cefac60400e988eae143bd586ea050ea45c2db3e083810b171237d6767924",
+      "changed": false,
+      "count": 0,
+      "matches": 0
+    }
+  ],
+  "last_scan": "2026-12-07T18:57:58+09:00",
+  "running": false,
+  "history": [
+    {
+      "id": "16ca20fa556940276eb1",
+      "source": "PhotoJob",
+      "url": "https://photojob.jp/jobs/RZD3ECTX/",
+      "title": "和装婚礼写真のフォトグラファー(業務委託)|下北沢・大人世代のフォトウエディング",
+      "kind": "freelance",
+      "minimum": 25000,
+      "maximum": 40000,
+      "evidence": "1件 25,000〜40,000 円",
+      "region": "東京",
+      "seen": "2026-12-07T18:57:44+09:00",
+      "first_seen": "2026-12-07T18:57:44+09:00"
+    }
+  ],
+  "new_count": 1,
+  "next_scan": "2026-12-08T00:57:58+09:00"
+}
