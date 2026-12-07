@@ -38,6 +38,14 @@ if DB.exists():
 
 def norm(s): return re.sub(r'\s+',' ',unicodedata.normalize('NFKC',s)).strip()
 def now(): return datetime.now(ZoneInfo('Asia/Tokyo')).isoformat(timespec='seconds')
+def next_scheduled_scan(current=None):
+ current=current or datetime.now(ZoneInfo("Asia/Tokyo"))
+ current=current.astimezone(ZoneInfo("Asia/Tokyo"))
+ for day in range(2):
+  for hour in (2,8,14,20):
+   scheduled=(current+timedelta(days=day)).replace(hour=hour,minute=17,second=0,microsecond=0)
+   if scheduled>current: return scheduled.isoformat(timespec="seconds")
+
 def save():
  tmp=DB.with_suffix('.tmp'); tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)); tmp.replace(DB)
 def fetch(url):
@@ -147,7 +155,7 @@ def scan():
    for j in jobs:
     if not j.get('stale'): history[j['id']]=j
    new_count=sum(j['id'] not in previous and not j.get('stale') for j in jobs)
-   state.update(jobs=jobs,sources=statuses,last_scan=now(),running=False,new_count=new_count,history=sorted(history.values(),key=lambda j:j['seen'],reverse=True)[:1000],next_scan=(datetime.now(ZoneInfo('Asia/Tokyo'))+timedelta(seconds=INTERVAL)).isoformat(timespec='seconds'))
+   state.update(jobs=jobs,sources=statuses,last_scan=now(),running=False,new_count=new_count,history=sorted(history.values(),key=lambda j:j['seen'],reverse=True)[:1000],next_scan=next_scheduled_scan())
    save()
  finally:
   with lock: state['running']=False
