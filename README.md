@@ -60,3 +60,7 @@ python3 -m http.server 8765 --directory site
 Abra http://localhost:8765. A execução de `app.py` é uma consulta real que requer acesso à internet. Foram testados filtros e comportamento de falha com dados sintéticos, além da sintaxe JavaScript. Não foi validada a coleta ao vivo em todos os 13 sites ou a execução em uma conta GitHub.
 
 Documentação: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site e https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+## Tratamento de falhas
+
+As consultas fazem até três tentativas com espera para falhas de conexão e respostas HTTP 403, 408, 429 e erros temporários de servidor. Nenhum proxy, troca de identidade ou contorno de robots.txt é utilizado. Se o site continuar bloqueando o GitHub, o painel mostra Acesso bloqueado, preserva resultados anteriores como desatualizados e informa o último acesso bem-sucedido quando disponível. Bloqueios externos podem exigir consulta manual pelo link da fonte; a atualização automática daquela fonte permanece suspensa até o acesso voltar. O resumo de cada execução no Actions lista a situação das 13 fontes, separando publicação bem-sucedida de cobertura da coleta.

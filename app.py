@@ -48,18 +48,42 @@ def next_scheduled_scan(current=None):
 
 def save():
  tmp=DB.with_suffix('.tmp'); tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2)); tmp.replace(DB)
+class SourceAccessError(RuntimeError):
+ def __init__(self,message,status=None):
+  super().__init__(message); self.status=status
+
+def request_page(url,timeout):
+ # Retry transient refusals without changing identity, network or access rules.
+ for attempt in range(3):
+  response=None
+  try:
+   response=session.get(url,timeout=timeout,allow_redirects=True)
+  except (requests.Timeout,requests.ConnectionError):
+   if attempt==2: raise
+  else:
+   if response.status_code not in (403,408,429,500,502,503,504) or attempt==2: return response
+   retry_after=response.headers.get('Retry-After','')
+   if retry_after.isdigit() and int(retry_after)>60: return response
+  delay=(2,5)[attempt]
+  if response is not None and response.headers.get('Retry-After','').isdigit():
+   delay=max(delay,int(response.headers['Retry-After']))
+  time.sleep(delay)
+
 def fetch(url):
  p=urlsplit(url); host=p.scheme+'://'+p.netloc
  if host not in robot_cache:
-  r=session.get(host+'/robots.txt',timeout=12,allow_redirects=True)
+  r=request_page(host+'/robots.txt',12)
   if r.status_code==404: robot_cache[host]=None
   elif r.ok:
+   if 'html' in r.headers.get('Content-Type','').lower() or r.text.lstrip().lower().startswith(('<!doctype html','<html')):
+    raise SourceAccessError('O site devolveu uma página HTML em vez de robots.txt; consulta suspensa.')
    rp=RobotFileParser(); rp.parse(r.text.splitlines()); robot_cache[host]=rp
-  else: raise RuntimeError('robots.txt indisponível: '+str(r.status_code))
+  else: raise SourceAccessError('robots.txt indisponível após novas tentativas: HTTP '+str(r.status_code),r.status_code)
  rp=robot_cache[host]
- if rp and not rp.can_fetch(USER,url): raise RuntimeError('Consulta não permitida pelo robots.txt')
+ if rp and not rp.can_fetch(USER,url): raise SourceAccessError('Consulta não permitida pelo robots.txt',403)
  time.sleep(1.0)
- r=session.get(url,timeout=18); r.raise_for_status()
+ r=request_page(url,18)
+ if not r.ok: raise SourceAccessError('Página indisponível após novas tentativas: HTTP '+str(r.status_code),r.status_code)
  if len(r.content)>5_000_000: raise RuntimeError('Página grande demais')
  return BeautifulSoup(r.content,'html.parser')
 
@@ -138,12 +162,14 @@ def scan():
   with lock: state['running']=True; old={s['name']:s for s in state['sources']}; previous={j['id']:j for j in state['jobs']}
   results=[]; statuses=[]; robot_cache.clear()
   for name,url,mode in SOURCES:
-   s={'name':name,'url':url,'mode':mode,'checked':now()}
+   s={'name':name,'url':url,'mode':mode,'checked':now(),'last_success':old.get(name,{}).get('last_success') or (old.get(name,{}).get('checked') if old.get(name,{}).get('status')=='ok' else None)}
    try:
-    found,digest,n=scan_source(name,url,mode); s.update(status='ok',hash=digest,changed=bool(old.get(name,{}).get('hash') and old[name]['hash']!=digest),count=n,matches=len(found));
+    found,digest,n=scan_source(name,url,mode); s.update(status='ok',last_success=now(),hash=digest,changed=bool(old.get(name,{}).get('hash') and old[name]['hash']!=digest),count=n,matches=len(found));
     if mode in ('camera','finder','photojob') and n==0: s['status']='review'; s['error']='Nenhum link de vaga reconhecido; confira a estrutura da página.'
     for j in found: j['first_seen']=previous.get(j['id'],{}).get('first_seen',j['seen']); results.append(j)
-   except Exception as e: s.update(status='error',error=str(e)[:250],hash=old.get(name,{}).get('hash')); 
+   except SourceAccessError as e:
+    s.update(status='blocked' if e.status in (401,403) or e.status is None else 'error',error=str(e)[:250],http_status=e.status,hash=old.get(name,{}).get('hash'))
+   except Exception as e: s.update(status='error',error=str(e)[:250],hash=old.get(name,{}).get('hash')) 
    # Keep earlier matches if the source cannot be checked; flag them as stale.
    if s['status']!='ok':
     for j in previous.values():
@@ -164,3 +190,12 @@ def scan():
 if __name__=="__main__":
  scan()
  print(f"Consulta concluída: {len(state['jobs'])} resultados, {state['new_count']} novos.")
+
+ if os.getenv('GITHUB_STEP_SUMMARY'):
+  import html
+  sources=state['sources']; ok=sum(s['status']=='ok' for s in sources)
+  report=[f"## Coleta: {ok}/{len(sources)} fontes acessíveis",f"{len(state['jobs'])} resultados (incluindo eventuais registros desatualizados).","","| Fonte | Situação | Detalhe |","|---|---|---|"]
+  for source in sources:
+   detail=html.escape(source.get('error','')).replace('|','&#124;').replace('\n',' ')
+   report.append(f"| {source['name']} | {source['status']} | {detail} |")
+  with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary: summary.write('\n'.join(report)+'\n')
